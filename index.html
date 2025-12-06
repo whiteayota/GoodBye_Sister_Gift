@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Dear Sister Diviya Singh</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+  body { background:#ffe6f2; overflow-x:hidden; }
+
+  .screen{ width:100vw; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; text-align:center; }
+  .hidden{ display:none; }
+
+  #box{ width:260px; height:260px; background:white; border-radius:25px; display:flex; justify-content:center; align-items:center; font-size:28px; font-weight:600; box-shadow:0 8px 20px rgba(0,0,0,0.15); transition:0.3s; cursor:pointer; }
+  #box:hover{ transform:scale(1.08); }
+
+  /* Love handwritten text */
+  .handwritten{ font-family:'Indie Flower', cursive; font-size:28px; white-space:pre-line; color:#d63384; }
+
+  /* Floating hearts */
+  .heart{ position:absolute; color:#ff4d88; animation: floatUp 4s linear infinite; opacity:0.8; font-size:22px; }
+  @keyframes floatUp{ 0%{ transform:translateY(20vh) scale(0.6); opacity:0.4;} 100%{ transform:translateY(-120vh) scale(1.4); opacity:0;} }
+
+  /* Page transition fade */
+  .fade{ animation:fadeIn 0.8s ease; }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+  /* Final GIFs */
+  .gifContainer img{ width:190px; border-radius:20px; animation:float 2.2s ease-in-out infinite; margin:10px; }
+  @keyframes float{ 0%{transform:translateY(0);} 50%{transform:translateY(-12px);} 100%{transform:translateY(0);} }
+
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen fade" id="s1">
+  <div id="box">Tap Me 💖</div>
+</div>
+
+<!-- SCREEN 2: Surprise -->
+<div class="screen hidden fade" id="s2">
+  <div class="handwritten" style="font-size:30px; color:#ff007f;">
+    Diviya Singh 💗✨
+    You are truly the most precious sister anyone could ever wish for.
+    Swipe ➡️
+  </div>
+</div>
+
+<!-- SCREEN 3: Love Page 1 -->
+<div class="screen hidden fade" id="s3">
+  <div class="handwritten">
+    Dear Diviya,
+
+    You are not just my sister — you are my happiness,
+    my comfort zone, my safe place, my whole little world 💕
+
+    I feel lucky every single day just because you exist.
+    Swipe ➡️
+  </div>
+</div>
+
+<!-- SCREEN 4: Love Page 2 -->
+<div class="screen hidden fade" id="s4">
+  <div class="handwritten">
+    You make life brighter 🌸✨
+    You make moments sweeter 💗
+    You make everything feel perfect just by being near.
+
+    I will always protect you, support you,
+    cheer for you and love you endlessly 🫶💞
+
+    Swipe ➡️
+  </div>
+</div>
+
+<!-- SCREEN 5: Final Cute Animation -->
+<div class="screen hidden fade" id="s5">
+  <div class="handwritten" style="font-size:26px;">
+    You deserve all the love, all the blessings
+    and all the happiness in this entire universe 💖
+  </div>
+  <div class="gifContainer">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" />
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" />
+  </div>
+</div>
+
+<script>
+  const screens=["s1","s2","s3","s4","s5"];
+  let idx=0;
+
+  function show(i){ document.getElementById(screens[idx]).classList.add("hidden"); idx=i; document.getElementById(screens[idx]).classList.remove("hidden"); }
+
+  document.getElementById("box").onclick=()=>{ document.getElementById("bgMusic").play(); show(1); };
+
+  let startX=0; let endX=0;
+  document.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+  document.addEventListener("touchend",e=>{ endX=e.changedTouches[0].clientX; if(endX-startX>70 && idx<4) show(idx+1); if(idx===4) startHearts(); });
+
+  function startHearts(){ setInterval(()=>{
+      const h=document.createElement("div");
+      h.className="heart";
+      h.style.left=Math.random()*100+"vw";
+      h.style.fontSize=(20+Math.random()*15)+"px";
+      h.innerHTML="💗";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4000);
+  },250); }
+</script>
+
+</body>
+</html>
